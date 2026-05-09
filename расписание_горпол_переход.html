@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>БУ РК «Городская поликлиника» г. Элиста | Официальный сайт</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - modern sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1f2a44;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* colors */
+        :root {
+            --primary: #0f5c7a;
+            --primary-dark: #0a3e54;
+            --primary-light: #e1f0f5;
+            --secondary: #2b7a62;
+            --accent: #f4b942;
+            --gray-light: #f8fafc;
+            --gray-mid: #e2e8f0;
+            --text-dark: #1f2a44;
+            --text-soft: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .top-bar {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--accent);
+        }
+
+        .emergency {
+            background: #c5283d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .main-header {
+            height: 90px;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-online {
+            background: var(--secondary);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .btn-online:hover {
+            background: #1f6a52;
+            border-bottom: none !important;
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(135deg, #eef6fb 0%, #ffffff 100%);
+            padding: 56px 0 64px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-2px);
+	}
+        .hero-stats {
+            flex: 0.7;
+            background: var(--white);
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* cards section */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            border-left: 6px solid var(--accent);
+            text-align: center;
+            color: var(--primary-dark);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            transition: all 0.25s;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-soft);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* about block */
+        .about-block {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .info-list li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-list i {
+            width: 28px;
+            color: var(--primary);
+        }
+
+        /* zapis section */
+        .zapis {
+            background: linear-gradient(135deg, #eef6fb 0%, #ffffff 100%);
+            padding: 56px 0 64px;
+        }
+
+        /* doctors schedule */
+        .schedule-wrapper {
+            background: var(--gray-light);
+            border-radius: 32px;
+            padding: 32px;
+            margin: 48px 0;
+        }
+
+        .doctor-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 12px;
+            font-weight: 600;
+        }
+
+        td {
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-mid);
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .info-note {
+            background: #fefce8;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        /* contacts block */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 48px 0;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 18px;
+            border-left: 5px solid var(--accent);
+            padding-left: 16px;
+        }
+
+        .departments {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* footer */
+        footer {
+            background: var(--primary-dark);
+            color: #d4e6f0;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-grid h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <img style="position: relative; top: 4px;" src="icons\icons8-call-100.png" width="20px"/> Регистратура: 8 (84722) 4-00-30, 4-03-30
+                <img style="position: relative; top: 4px; margin-left: 50px;" 20px; src="icons\icons8-letter-100.png" width="20px"/> mypolik@mail.ru
+            </div>
+            <div class="emergency">
+                <img style="position: relative; top: 3px;" src="icons\icons8-ambulance-48.png" width="15px"/> Неотложка: 4-21-11 | 112
+            </div>
+        </div>
+    </div>
+
+    <div class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1><img src="icons\Поликлиника.png" width="25px"/> Городская поликлиника</h1>
+                <p>БУ РК «Городская поликлиника» г. Элиста · Расписание врачей</p>
+            </div>
+            <div class="nav-links">
+                <a style="position: relative; top: 7px;" href="#home">Главная</a>
+                <a href=Горпол_запись_на_прием.html class="btn-online" target="_blank"><img style="position: relative; top: 3px;" src="icons\icons8-calendar-48.png" width="15px"/> Запись онлайн</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h2>График приема врачей и специалистов</h2>
+            <p>Актуальное расписание всех отделений: хирургия, терапия, узкие специалисты, отделение медицинской профилактики.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- ХИРУРГИЧЕСКОЕ ОТДЕЛЕНИЕ -->
+        <div id="surgery" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-surgeon-100.png" width="40px"/> Хирургическое отделение (ул. Ленина, 231)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Бадраев Г.А., врач-хирург</td><td>111</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>-</td></tr>
+                        <tr><td>Бадраев Г.А., заведующий отделением</td><td>111а</td><td>14:00 - 16:00</td><td>14:00 - 16:00</td><td>14:00 - 16:00</td><td>14:00 - 16:00</td><td>14:00 - 16:00</td><td>-</td></tr>
+                        <tr><td>Кукшева З.А., врач-травматолог</td><td>112</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>-</td></tr>
+                        <tr><td>Дорджиева Б.В., врач-уролог</td><td>224</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 10:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Панькова С.В., врач-оториноларинголог</td><td>221</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ПОЛИКЛИНИЧЕСКОЕ ОТДЕЛЕНИЕ + МИКРОХИРУРГИЯ -->
+        <div id="specialists" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-medical-doctor-100.png" width="40px"/> Узкие специалисты (ул. Ленина, 231)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Санджиева Р.Э., врач-инфекционист</td><td>130</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>-</td></tr>
+                        <tr><td>Иванова Е.В., врач-невролог</td><td>220</td><td>08:30 - 14:30</td><td>08:30 - 14:30</td><td>08:30 - 14:30</td><td>08:30 - 14:30</td><td>08:30 - 14:30</td><td>-</td></tr>
+                        <tr><td>Шогджиева С.А., врач-кардиолог</td><td>262</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>-</td></tr>
+                        <tr><td>Бадмаев А.Н., врач-кардиолог</td><td>262</td><td>14:00 - 18:00</td><td>14:00 - 18:00</td><td>14:00 - 18:00</td><td>14:00 - 18:00</td><td>14:00 - 16:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-eye-checked-100.png" width="40px"/> Отделение микрохирургии глаза (ул. Ленина, 231)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Орскаева Э.Г., врач-офтальмолог</td><td>246/241</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>08:00 - 14:00</td><td>-</td></tr>
+                        <tr><td>Уланова Н.В., врач-офтальмолог</td><td>246/248</td><td>14:00 - 19:30</td><td>14:00 - 19:30</td><td>14:00 - 19:30</td><td>14:00 - 19:30</td><td>14:00 - 19:30</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ТЕРАПЕВТИЧЕСКОЕ ОТДЕЛЕНИЕ №1 (1 мкр) -->
+        <div id="therapy1" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-location-48.png" width="40px"/> Терапевтическое отделение №1 (г. Элиста, 1 мкр., д. 14)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Храмцова Л.Н., врач-невролог</td><td>14</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>-</td></tr>
+                        <tr><td>Богаева С.Б., врач-эндокринолог</td><td>15</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>-</td></tr>
+                        <tr><td>Очирова Б.Н., врач-терапевт</td><td>18</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Гоогаева Н.М, врач-терапевт</td><td>22</td><td>15:00 - 20:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Конкинова Б.М., зав. отделения, врач-терапевт</td><td>23</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ТЕРАПЕВТИЧЕСКОЕ ОТДЕЛЕНИЕ №3 (6 мкр) -->
+        <div id="therapy3" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-location-48.png" width="40px"/> Терапевтическое отделение №3 (г. Элиста, 6 мкр., д. 8)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Мучеряева Д.А., врач-невролог</td><td>3</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>-</td><td>08:00 - 14:30</td><td>08:00 - 14:30</td><td>-</td></tr>
+                        <tr><td>Багалдыкова В.Н., заведующая</td><td>7</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Андреева З.Ю., врач-терапевт</td><td>10</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Бюрнаева З.В., врач-терапевт</td><td>14</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Джалаева Е.Б., врач-терапевт</td><td>16</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ТЕРАПЕВТИЧЕСКОЕ ОТДЕЛЕНИЕ №2 и №4 (ул. Ленина, 231) -->
+        <div id="therapy24" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-location-48.png" width="40px"/> Терапевтические отделения №2 и №4 (ул. Ленина, 231)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Шовгурова Е.Ю., врач-терапевт</td><td>222</td><td>13:00 - 18:00</td><td>08:30 - 13:30</td><td>15:00 - 20:00</td><td>08:30 - 13:30</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Хахлинова Э.А., врач-терапевт</td><td>222</td><td>08:00 - 13:00</td><td>13:30 - 18:30</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Хаваева С.В., зав. ТО №2</td><td>227</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td><td>-</td></tr>
+                        <tr><td>Бовгонова А.С., врач-терапевт</td><td>229</td><td>15:00 - 20:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Шогджиев П.П., врач-терапевт</td><td>229</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>08:00 - 13:00</td><td>13:00 - 18:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Cанжиева Е.В., врач-терапевт</td><td>226</td><td>09:00 - 14:00</td><td>13:00 - 18:00</td><td>09:00 - 14:00</td><td>13:00 - 18:00</td><td>15:00 - 20:00</td><td>-</td></tr>
+                        <tr><td>Манджиева М.У., врач-терапевт</td><td>227</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Манджиева К.А., врач-терапевт</td><td>230</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Шарова Д.Б., врач-терапевт</td><td>232</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>15:00 - 20:00</td><td>13:00 - 18:00</td><td>-</td></tr>
+                        <tr><td>Будашова Л.П., врач-терапевт</td><td>226</td><td>14:00 - 19:00</td><td>08:00 - 13:00</td><td>14:00 - 19:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ТЕРАПЕВТИЧЕСКОЕ ОТДЕЛЕНИЕ №5 (Целинный район) -->
+        <div id="therapy5" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-location-48.png" width="40px"/> Терапевтическое отделение №5 (Целинный район, с. Троицкое, ул. Энгельса, 2)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, специальность</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Убушиева З.А., врач-инфекционист</td><td>-</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Бадмаев А.Н., врач-кардиолог</td><td>11</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>-</td></tr>
+                        <tr><td>Лиджиева Л.В., врач-невролог</td><td>20</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>08:00 - 13:00</td><td>-</td></tr>
+                        <tr><td>Убушиева Б.В., врач-офтальмолог</td><td>21</td><td>08:30 - 12:30</td><td>14:00 - 17:00</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>-</td></tr>
+                        <tr><td>Хахарова Э.А., врач-оториноларинголог</td><td>10</td><td>15:00 - 17:00</td><td>15:00 - 17:00</td><td>15:00 - 17:00</td><td>15:00 - 17:00</td><td>15:00 - 17:00</td><td>-</td></tr>
+                        <tr><td>Санджиев А.Б., врач-хирург</td><td>11</td><td>14:00 - 17:00</td><td>14:00 - 17:00</td><td>14:00 - 17:00</td><td>14:00 - 17:00</td><td>14:00 - 17:00</td><td>-</td></tr>
+                        <tr><td>Санджиева Л.Н., врач-эндокринолог</td><td>25</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>08:00 - 13:30</td><td>-</td></tr>
+                        <tr><td>Андрюшкеева А.В., врач-терапевт</td><td>22</td><td>12:00 - 16:00</td><td>08:00 - 12:00</td><td>08:00 - 12:00</td><td>12:00 - 16:00</td><td>08:00 - 12:00</td><td>-</td></tr>
+                        <tr><td>Бембеева Б.Б., врач-терапевт</td><td>22</td><td>08:00 - 12:00</td><td>12:00 - 16:00</td><td>12:00 - 16:00</td><td>08:00 - 12:00</td><td>12:00 - 16:00</td><td>-</td></tr>
+                        <tr><td>Демкина А.А., врач-терапевт</td><td>16</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>08:30 - 12:30</td><td>-</td></tr>
+                        <tr><td>Пурсякова Н.С., врач-терапевт</td><td>24</td><td>12:00 - 16:00</td><td>08:00 - 12:00</td><td>12:00 - 16:00</td><td>12:00 - 16:00</td><td>08:00 - 12:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ОТДЕЛЕНИЕ МЕДИЦИНСКОЙ ПРОФИЛАКТИКИ -->
+        <div id="prevention" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-stethoscope-100.png" width="40px"/> Отделение медицинской профилактики</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>ФИО, должность</th><th>Место работы</th><th>Каб.</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th></tr></thead>
+                    <tbody>
+                        <tr><td>Бавуева Э.А., зав. ОМП, врач-терапевт</td><td>ул. Ленина, 231</td><td>7</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>-</td></tr>
+                        <tr><td>Церенова Н.Т., врач-терапевт</td><td>ул. Ленина, 231</td><td>6</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>-</td></tr>
+                        <tr><td>Шагалдинова Б.В., врач-терапевт</td><td>1 мкр дом 14</td><td>19</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>-</td></tr>
+                        <tr><td>Бюрнаева З.В., врач-терапевт</td><td>6 мкр дом 8</td><td>12</td><td>08:00 - 13:20</td><td>08:00 - 13:20</td><td>08:00 - 13:20</td><td>08:00 - 13:20</td><td>08:00 - 13:20</td><td>-</td></tr>
+                        <tr><td>Яшлаева Д.Б., врач-терапевт</td><td>6 мкр дом 8</td><td>12</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>14:00 - 20:00</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- АДМИНИСТРАЦИЯ И РУКОВОДИТЕЛИ -->
+        <div class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-medical-doctor-100.png" width="40px"/> Администрация и руководители отделений</h2>
+            <div class="info-note">
+                <p><strong>Главный врач:</strong> Бурулова Ольга Евгеньевна — приём граждан: 15:00 - 16:00, каб. 133, тел. 8 (84722) 4-14-98.</p>
+                <p><strong>Зам. главного врача по медицинской части:</strong> Китаева Ольга Сергеевна — приём: 16:00 - 17:00, каб. 134, тел. 8 (84722) 4-14-08.</p>
+                <p><strong>Заведующие терапевтическими отделениями:</strong> Конкинова Б.М. (ТО №1, приём 8:00-11:00), Хаваева С.В. (ТО №2, 9:00-14:00), Багалдыкова В.Н. (ТО №3, 8:00-14:00), Дорджиева Г.В. (ТО №4, 8:00-14:00), Сюгирова Б.В. (ТО №5, 8:00-14:00).</p>
+            </div>
+        </div>
+
+        <!-- РЕЖИМ РАБОТЫ СЛУЖБ -->
+        <div class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-clock-48.png" width="40px"/> Режим работы структурных подразделений (г. Элиста, ул. Ленина, 231)</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>Подразделение</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс, празд. дни</th></tr></thead>
+                    <tbody>
+                        <tr><td>Регистратура</td><td>07:30 - 20:00</td><td>07:30 - 20:00</td><td>07:30 - 20:00</td><td>07:30 - 20:00</td><td>07:30 - 20:00</td><td>08:00 - 17:00</td><td>-</td></tr>
+                        <tr><td>Неотложная помощь</td><td>08:00 - 16:00</td><td>08:00 - 16:00</td><td>08:00 - 16:00</td><td>08:00 - 16:00</td><td>08:00 - 16:00</td><td>08:00 - 14:00</td><td>-</td></tr>
+                        <tr><td>Прием врачей-специалистов</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 13:30*</td><td>-</td></tr>
+                        <tr><td>Прием терапевтов</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 20:00</td><td>08:00 - 14:00**</td><td>08:00 - 14:00**</td></tr>
+                        <tr><td>Дневной стационар</td><td>08:00 - 18:30</td><td>08:00 - 18:30</td><td>08:00 - 18:30</td><td>08:00 - 18:30</td><td>08:00 - 18:30</td><td>08:00 - 13:00***</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="badge" style="margin-top: 10px;">* диспансеризация и обслуживание вызовов на дому; ** дежурный терапевт; *** генеральная уборка</p>
+        </div>
+
+        <div class="info-note">
+            <img style="position: relative; top: 3px;" src="icons\icons8-info-100.png" width="20px"/> <strong>Важно:</strong> Запись на прием осуществляется через портал «Госуслуги» или по телефону регистратуры. Также доступна запись в приложении <a href="https://max.ru/kalmdoctor_bot" target="_blank" style="color: var(--accent);">MAX</a> и на <a href="https://kalmdoctor.ru" target="_blank" style="color: var(--accent);">Kalmdoctor.ru</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div><h4>БУ РК «Городская поликлиника»</h4><p>Лицензия № ЛО-08-01-000123</p><p>Главный врач: Бурулова О.Е.</p></div>
+            <div><h4>Контакты</h4><p>358000, г. Элиста, ул. Ленина, 231<br>тел. регистратуры: 8 (84722) 4-00-30<br>e-mail: mypolik@mail.ru</p></div>
+            <div><h4>Неотложная помощь</h4><p>4-21-11 | 112<br>Горячая линия страхования: 8-800-200-92-26</p></div>
+            <div><h4>Мы в соцсетях</h4><p><img style="position: relative; top: 4px;" src="icons\icons8-vk-100.png" width="20px"> vk.com/gorpol08<br></p></div>
+        </div>
+        <div class="container" style="text-align: center; font-size: 0.75rem; margin-top: 30px;">© 2026 Городская поликлиника Элиста. Все права защищены.</div>
+    </footer>
+
+    <script>
+        // плавная прокрутка для навигации
+        document.querySelectorAll('.nav-links a, .hero-buttons a, .btn-primary').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#') && hash !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(hash);
+                    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

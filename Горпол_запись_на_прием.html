@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>БУ РК «Городская поликлиника» г. Элиста | Официальный сайт</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - modern sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1f2a44;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* colors */
+        :root {
+            --primary: #0f5c7a;
+            --primary-dark: #0a3e54;
+            --primary-light: #e1f0f5;
+            --secondary: #2b7a62;
+            --accent: #f4b942;
+            --gray-light: #f8fafc;
+            --gray-mid: #e2e8f0;
+            --text-dark: #1f2a44;
+            --text-soft: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .top-bar {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--accent);
+        }
+
+        .emergency {
+            background: #c5283d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .main-header {
+            height: 90px;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-online {
+            background: var(--secondary);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .btn-online:hover {
+            background: #1f6a52;
+            border-bottom: none !important;
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(135deg, #eef6fb 0%, #ffffff 100%);
+            padding: 56px 0 64px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* кнопки-карточки */
+        .buttons-section {
+            margin: 70px 0;
+        }
+
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 50px auto;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px 30px;
+            width: 320px;
+            height: 450px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .booking-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .booking-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .card-arrow {
+            background: var(--primary-light);
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .booking-card:hover .card-arrow {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* специфические цвета для кнопок */
+        .card-gosuslugi .card-icon { color: #2d6a4f; }
+        .card-gosuslugi:hover .card-icon { color: #1b4d3b; }
+        
+        .card-max .card-icon { color: #e67e22; }
+        .card-max:hover .card-icon { color: #b85e0a; }
+        
+        .card-kalmdoctor .card-icon { color: #0f5c7a; }
+        
+        .info-block {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            margin: 40px auto;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            max-width: 800px;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #cbd5e6;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-grid h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 780px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .hero h2 { font-size: 1.6rem; }
+            .booking-card { width: 280px; padding: 30px 20px; }
+            .booking-card h3 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <img style="position: relative; top: 4px;" src="icons\icons8-call-100.png" width="20px"/> Регистратура: 8 (84722) 4-00-30, 4-03-30
+                <img style="position: relative; top: 4px; margin-left: 50px;" 20px; src="icons\icons8-letter-100.png" width="20px"/> mypolik@mail.ru
+            </div>
+            <div class="emergency">
+                <img style="position: relative; top: 3px;" src="icons\icons8-ambulance-48.png" width="15px"/> Неотложка: 4-21-11 | 112
+            </div>
+        </div>
+    </div>
+
+    <div class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1><img src="icons\Поликлиника.png" width="25px"/> Городская поликлиника</h1>
+                <p>БУ РК «Городская поликлиника» г. Элиста · Запись на прием</p>
+            </div>
+            <div class="nav-links">
+                <a style="position: relative; top: 7px;" href="#home">Главная</a>
+                <a href=Горпол_запись_на_прием.html class="btn-online" target="_blank"><img style="position: relative; top: 3px;" src="icons\icons8-calendar-48.png" width="15px"/> Запись онлайн</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Выберите удобный способ записи к врачу</h2>
+            <p>Официальные сервисы электронной записи. Быстро, безопасно, без очередей.</p>
+        </div>
+    </section>
+
+    <div class="buttons-section">
+        <div class="container buttons-grid">
+            <!-- Кнопка 1: Госуслуги -->
+            <a href="https://www.gosuslugi.ru/10700/" target="_blank" rel="noopener noreferrer" class="booking-card card-gosuslugi">
+                <div class="card-icon">
+                    <img src="icons\госуслуги.png" width="70px"></i>
+                </div>
+                <h3>Через портал Госуслуг</h3>
+                <p>Единый портал государственных услуг. Требуется подтверждённая учётная запись.</p>
+                <span class="card-arrow">Записаться <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <!-- Кнопка 2: Мессенджер Max -->
+            <a href="https://max.ru/kalmdoctor_bot" target="_blank" rel="noopener noreferrer" class="booking-card card-max">
+                <div class="card-icon">
+                    <img src="icons\Max_logo_2025.png.webp" width="75px"></i>
+                </div>
+                <h3>Через мессенджер Max</h3>
+                <p>Быстрая запись через официальный бот в приложении Max. Удобно и просто.</p>
+                <span class="card-arrow">Перейти в Max <i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <!-- Кнопка 3: Сайт КалмДоктора -->
+            <a href="https://kalmdoctor.ru/" target="_blank" rel="noopener noreferrer" class="booking-card card-kalmdoctor">
+                <div class="card-icon">
+                    <img src="icons\Герб калмыкии.png" width="65px"></i>
+                </div>
+                <h3>Через сайт КалмДоктора</h3>
+                <p>Региональный портал записи к врачам Калмыкии. Работает без регистрации на Госуслугах.</p>
+                <span class="card-arrow">Перейти на сайт <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="container info-block" id="info">
+            <img src="icons\icons8-info-100.png" width="50px" style="font-size: 2rem; color: var(--primary); margin-bottom: 12px; display: inline-block;"></i>
+            <h3>Важная информация</h3>
+            <p>Все перечисленные сервисы являются официальными каналами записи на приём к врачам Городской поликлиники г. Элиста. Выберите наиболее удобный для вас способ. При записи через Госуслуги и КалмДоктора необходимо иметь при себе паспорт и полис ОМС. Через мессенджер Max запись доступна 24/7.</p>
+            <p style="margin-top: 16px;"><strong>Телефон для справок:</strong> 8 (84722) 4-00-30 (регистратура)</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div><h4>БУ РК «Городская поликлиника»</h4><p>Лицензия № ЛО-08-01-000123</p><p>Главный врач: Бурулова О.Е.</p></div>
+            <div><h4>Контакты</h4><p>358000, г. Элиста, ул. Ленина, 231<br>тел. регистратуры: 8 (84722) 4-00-30<br>e-mail: mypolik@mail.ru</p></div>
+            <div><h4>Неотложная помощь</h4><p>4-21-11 | 112<br>Горячая линия страхования: 8-800-200-92-26</p></div>
+            <div><h4>Мы в соцсетях</h4><p><img style="position: relative; top: 4px;" src="icons\icons8-vk-100.png" width="20px"> vk.com/gorpol08<br></p></div>
+        </div>
+        <div class="container" style="text-align: center; font-size: 0.75rem; margin-top: 30px;">© 2026 Городская поликлиника Элиста. Все права защищены.</div>
+    </footer>
+</body>
+</html>

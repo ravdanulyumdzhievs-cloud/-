@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>БУ РК «Городская поликлиника» г. Элиста | Официальный сайт</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - modern sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1f2a44;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* colors */
+        :root {
+            --primary: #0f5c7a;
+            --primary-dark: #0a3e54;
+            --primary-light: #e1f0f5;
+            --secondary: #2b7a62;
+            --more: #0f5c7a;
+            --accent: #f4b942;
+            --gray-light: #f8fafc;
+            --gray-mid: #e2e8f0;
+            --text-dark: #1f2a44;
+            --text-soft: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .top-bar {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--accent);
+        }
+
+        .emergency {
+            background: #c5283d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .main-header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .btn-online {
+            background: var(--secondary);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .btn-online:hover {
+            background: #1f6a52;
+            border-bottom: none !important;
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(135deg, #eef6fb 0%, #ffffff 100%);
+            padding: 56px 0 64px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-soft);
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-2px);
+	    }
+        .btn-more {
+            background: var(--more);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: 0;
+        }
+        .hero-stats {
+            flex: 0.7;
+            background: var(--white);
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* cards section */
+        .section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: #0b3b4f;
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 32px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: var(--card-shadow);
+            transition: 0.25s ease;
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+
+        .info-block {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin: 30px 0;
+            box-shadow: var(--card-shadow);
+            /* ----- плавное раскрытие/закрытие ----- */
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out, margin 0.4s ease-in-out, opacity 0.3s ease-in-out;
+            overflow-y: hidden;
+            max-height: 5000px; /* достаточно для раскрытого состояния */
+        }
+
+        /* Скрытое состояние для этапов диспансеризации */
+        .info-block.collapsed {
+            max-height: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            opacity: 0;
+            box-shadow: none;
+            border: none;
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .two-columns > div {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .age-list {
+            background: var(--gray-bg);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .exam-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exam-list li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .exam-list i {
+            width: 24px;
+            color: var(--primary);
+        }
+
+        .stage-block {
+            background: #fefce8;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #cbd5e6;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-grid a {
+            color: #cbd5e6;
+            text-decoration: none;
+        }
+
+        .footer-grid h4 {
+        color: white;
+        margin-bottom: 16px;
+        }
+        @media (max-width: 780px) {
+            .header-flex { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; }
+            .hero h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <img style="position: relative; top: 4px;" src="icons\icons8-call-100.png" width="20px"/> Регистратура: 8 (84722) 4-00-30, 4-03-30
+                <img style="position: relative; top: 4px; margin-left: 50px;" 20px; src="icons\icons8-letter-100.png" width="20px"/> mypolik@mail.ru
+            </div>
+            <div class="emergency">
+                <img style="position: relative; top: 3px;" src="icons\icons8-ambulance-48.png" width="15px"/> Неотложка: 4-21-11 | 112
+            </div>
+        </div>
+    </div>
+
+    <div class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1><img src="icons\Поликлиника.png" width="25px"/> Городская поликлиника</h1>
+                <p>БУ РК «Городская поликлиника» г. Элиста · Диспансеризация</p>
+            </div>
+            <div class="nav-links">
+                <a style="position: relative; top: 7px;" href="#home">Главная</a>
+                <a href=Горпол_запись_на_прием.html class="btn-online" target="_blank"><img style="position: relative; top: 3px;" src="icons\icons8-calendar-48.png" width="15px"/> Запись онлайн</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Позаботьтесь о себе — пройдите диспансеризацию</h2>
+            <p>Бесплатное комплексное обследование для раннего выявления заболеваний. Это быстро, удобно и доступно каждому гражданину РФ по полису ОМС.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- КОНТАКТЫ ОТДЕЛЕНИЯ ПРОФИЛАКТИКИ -->
+        <div class="info-block" style="background: var(--primary-light);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+                <div>
+                    <img style="position: relative;" src="icons\статофонодоскоп.png" width="50px"/>
+                    <h3 style="margin: 10px 0 5px;">Отделение медицинской профилактики</h3>
+                    <p><strong>Ответственная:</strong> Бавуева Эрвена Александровна, заведующая кабинетом медицинской профилактики</p>
+                    <p><img style="position: relative; top: 4px;" src="icons\icons8-call-100.png" width="20px"/> <strong>Телефон:</strong> 4-00-30 (доб. 40330)</p>
+                </div>
+                <div>
+                    <span class="badge"><img style="position: relative; top: 7px;" src="icons\icons8-calendar-48.png" width="30px"/> Работаем: пн–пт 8:00–20:00, сб 8:00–14:30</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- О ДИСПАНСЕРИЗАЦИИ -->
+        <div id="about" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-clipboard-100.png" width="30px"/> Что такое диспансеризация?</h2>
+            <div class="info-block">
+                <p>Диспансеризация — комплекс мероприятий, включающий профилактический медицинский осмотр и дополнительные методы обследований для оценки состояния здоровья. Проводится бесплатно в рамках полиса ОМС.</p>
+                <div class="two-columns">
+                    <div class="age-list">
+                        <img style="position: relative; top: 7px;" src="icons\icons8-calendar-48.png" width="40px"/>
+                        <h3>Периодичность</h3>
+                        <ul style="margin-top: 12px; list-style: disc; padding-left: 20px;">
+                            <li><strong>18–39 лет:</strong> диспансеризация 1 раз в 3 года</li>
+                            <li><strong>40 лет и старше:</strong> диспансеризация <strong>ежегодно</strong></li>
+                            <li><strong>Профилактический осмотр:</strong> ежегодно в любом возрасте</li>
+                        </ul>
+                    </div>
+                    <div class="age-list">
+                        <img style="position: relative; top: 7px;" src="icons\icons8-age-timeline-100.png" width="40px"/>
+                        <h3>Возрастные категории</h3>
+                        <p><strong>Профилактический осмотр:</strong> 19, 20, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38 лет</p>
+                        <p style="margin-top: 10px;"><strong>Диспансеризация:</strong> 18, 21, 24, 27, 31, 33, 36, 39, 40 лет и старше – ежегодно</p>
+                        <p class="badge" style="margin-top: 12px;">Информация актуальна на 2026 год</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭТАПЫ ДИСПАНСЕРИЗАЦИИ -->
+        <div id="stages" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-graph-100.png" width="30px"/> Этапы диспансеризации</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <img style="position: relative;" src="icons\icons8-magnifying-glass-100.png" width="30px"/>
+                    <h3>1 этап (скрининг)</h3>
+                    <p>Выявление признаков хронических заболеваний и факторов риска</p>
+                    <button id="Btn1" onclick="toggleBtn('Btn1'); toggleStage('stage1')" class="btn-more" style="cursor: pointer; margin-top: 10px;">Подробнее</button>
+                </div>
+                <div class="card">
+                    <img style="position: relative;" src="icons\icons8-laboratory-100.png" width="30px"/>
+                    <h3>2 этап (углубленный)</h3>
+                    <p>Дополнительное обследование и уточнение диагноза</p>
+                    <button id="Btn2" onclick="toggleBtn('Btn2'); toggleStage('stage2')" class="btn-more" style="cursor: pointer; margin-top: 10px;">Подробнее</button>
+                </div>
+            </div>
+
+            <!-- Убран style="display: none" и добавлен класс collapsed для плавной анимации -->
+            <div id="stage1" class="info-block collapsed">
+                <h3>Первый этап диспансеризации</h3>
+                <div class="two-columns">
+                    <div>
+                        <h4>Общие обследования:</h4>
+                        <ul class="exam-list">
+                            <li><img src="icons\icons8-check-mark-48.png" width="20px"/> Анкетирование (опрос)</li>
+                            <li><img src="icons\icons8-ruler-100.png" width="20px"/> Измерение роста, веса, окружности талии, ИМТ</li>
+                            <li><img src="icons\icons8-heart-with-pulse-100.png" width="20px"/> Измерение артериального давления</li>
+                            <li><img src="icons\icons8-a1c-test-100.png" width="20px"/> Уровень холестерина и глюкозы в крови</li>
+                            <li><img src="icons\icons8-hypertension-100.png" width="20px"/> Определение сердечно-сосудистого риска (18–64 лет)</li>
+                            <li><img src="icons\icons8-lungs-100.png" width="20px"/> Флюорография (1 раз в 2 года)</li>
+                            <li><img src="icons\icons8-pulse-100.png" width="20px"/> ЭКГ в покое (при первом осмотре, далее с 35 лет)</li>
+                            <li><img src="icons\icons8-ophthalmology-100.png" width="20px"/> Измерение внутриглазного давления (с 40 лет)</li>
+                            <li><img src="icons\icons8-medical-doctor-100.png" width="20px"/> Приём терапевта по результатам осмотра</li>
+                            <li><img src="icons\icons8-blood-sample-100.png" width="20px"/> Общий анализ крови (с 40 лет)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Онкоскрининг:</h4>
+                        <ul class="exam-list">
+                            <li><img src="icons\icons8-stool-analysis-100.png" width="20px"/> Анализ кала на скрытую кровь (40–75 лет)</li>
+                            <li><img src="icons\icons8-surgeon-100.png" width="20px"/> Эзофагогастродуоденоскопия (в 45 лет)</li>
+                            <li><img src="icons\icons8-female-100.png" width="20px"/> Для женщин: осмотр акушерки, мазок с шейки матки (18–64 лет, раз в 3 года), маммография (40–75 лет, раз в 2 года)</li>
+                            <li><img src="icons\icons8-male-100.png" width="20px"/> Для мужчин: ПСА-тест (в 45, 50, 55, 60, 64 года)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stage-block">
+                    <strong>Краткое профилактическое консультирование</strong> — завершающий этап первого этапа.
+                </div>
+            </div>
+
+            <div id="stage2" class="info-block collapsed">
+                <h3>Второй этап диспансеризации</h3>
+                <div class="two-columns">
+                    <div>
+                        <ul class="exam-list">
+                            <li><img src="icons\icons8-brain-100.png" width="20px"/> Осмотр врача-невролога</li>
+                            <li><img src="icons\icons8-throat-100.png" width="20px"/> Дуплексное сканирование брахицефальных артерий (мужчины 45–72 лет, женщины 54–72 лет)</li>
+                            <li><img src="icons\icons8-stomach-100.png" width="20px"/> УЗИ органов брюшной полости и почек (по показаниям)</li>
+                            <li><img src="icons\icons8-prostate-100.png" width="20px"/> УЗИ предстательной железы (мужчины, при подозрении)</li>
+                            <li><img src="icons\icons8-hearing-100.png" width="20px"/> Осмотр врача-оториноларинголога (по показаниям)</li>
+                            <li><img src="icons\icons8-colon-100.png" width="20px"/> Колоноскопия (при подозрении)</li>
+                            <li><img src="icons\icons8-microscope-100.png" width="20px"/> Дополнительные лабораторные исследования</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="badge">Направление на 2 этап даёт терапевт при наличии показаний после 1 этапа</div>
+                        <p style="margin-top: 16px;"><img style="position: relative; top: 3px;" src="icons\icons8-info-100.png" width="20px"/> Все обследования проводятся бесплатно в рамках ОМС.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- РЕПРОДУКТИВНОЕ ЗДОРОВЬЕ -->
+        <div id="reproductive" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-flower-100.png" width="30px"/> Репродуктивное здоровье (18–49 лет)</h2>
+            <div class="info-block">
+                <p>С 2025 года в рамках диспансеризации проводится оценка репродуктивного здоровья женщин и мужчин.</p>
+                <div class="two-columns">
+                    <div>
+                        <h3><img style="position: relative; top: 7px;" src="icons\icons8-female-100.png" width="30px"/> Для женщин</h3>
+                        <h4 style="position: relative; margin-top: 15px; margin-left: 15px;">1 этап:</h4>
+                        <ul style="position: relative; margin-left: 10px;" class="exam-list">
+                            <li><img src="icons\icons8-medical-doctor-100.png" width="20px"/> Приём акушера-гинеколога</li>
+                            <li><img src="icons\icons8-breast-from-the-side-100.png" width="20px"/> Пальпация молочных желез</li>
+                            <li><img src="icons\icons8-microscope-100.png" width="20px"/> Микроскопия влагалищных мазков</li>
+                            <li><img src="icons\icons8-flask-100.png" width="20px"/> Цитологическое исследование мазка (окрашивание по Папаниколау)</li>
+                            <li><img src="icons\icons8-pcr-test-100.png" width="20px"/> ПЦР-диагностика инфекций (18–29 лет)</li>
+                        </ul>
+                        <h4 style="position: relative; margin-top: 15px; margin-left: 15px;">2 этап (30–49 лет):</h4>
+                        <ul style="position: relative; margin-left: 10px;" class="exam-list">
+                            <li><img src="icons\icons8-woman-hips-100.png" width="20px"/> УЗИ органов малого таза</li>
+                            <li><img src="icons\icons8-breast-from-the-side-100.png" width="20px"/> УЗИ молочных желез</li>
+                            <li><img src="icons\icons8-pcr-test-100.png" width="20px"/> ПЦР-диагностика</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3><img style="position: relative; top: 7px;" src="icons\icons8-male-100.png" width="30px"/> Для мужчин</h3>
+                        <h4 style="position: relative; margin-top: 15px; margin-top: 15px; margin-left: 15px;">1 этап:</h4>
+                        <ul style="position: relative; margin-left: 10px;" class="exam-list">
+                            <li><img src="icons\icons8-medical-doctor-100.png" width="20px"/> Приём уролога (хирурга)</li>
+                        </ul>
+                        <h4 style="position: relative; margin-top: 15px; margin-left: 15px;">2 этап:</h4>
+                        <ul style="position: relative; margin-left: 10px;" class="exam-list">
+                            <li><img src="icons\icons8-microscope-100.png" width="20px"/> Спермограмма</li>
+                            <li><img src="icons\icons8-pcr-test-100.png" width="20px"/> ПЦР-диагностика инфекций</li>
+                            <li><img src="icons\icons8-prostate-100.png" width="20px"/> УЗИ предстательной железы и органов мошонки</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- УГЛУБЛЕННАЯ ДИСПАНСЕРИЗАЦИЯ ПОСЛЕ COVID-19 -->
+        <div id="covid" class="section">
+            <h2 class="section-title"><img style="position: relative; top: 5px;" src="icons\icons8-coronavirus-100.png" width="30px"/> Углубленная диспансеризация после COVID-19</h2>
+            <div class="info-block">
+                <p>Для граждан, перенесших новую коронавирусную инфекцию, предусмотрена углубленная диспансеризация. Проводится не ранее чем через 2 месяца после выздоровления.</p>
+                <div class="two-columns">
+                    <div>
+                        <h3>1 этап углубленной диспансеризации:</h3>
+                        <ul class="exam-list">
+                            <li><img src="icons\icons8-pulse-oximeter-100.png" width="20px"/> Измерение сатурации крови кислородом</li>
+                            <li><img src="icons\icons8-walking-100.png" width="20px"/> Тест с 6-минутной ходьбой</li>
+                            <li><img src="icons\icons8-spirometer-100.png" width="20px"/> Спирометрия</li>
+                            <li><img src="icons\icons8-blood-sample-100.png" width="20px"/> Общий и биохимический анализы крови</li>
+                            <li><img src="icons\icons8-x-ray-100.png" width="20px"/> Рентген грудной клетки</li>
+                            <li><img src="icons\icons8-medical-doctor-100.png" width="20px"/> Приём терапевта</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="stage-block">
+                            <strong>2 этап — по показаниям:</strong> эхокардиография, дуплексное сканирование вен нижних конечностей, компьютерная томография грудной клетки.
+                        </div>
+                        <p style="margin-top: 16px;"><img style="position: relative; top: 4px;" src="icons\icons8-call-100.png" width="20px"/> Запись на углубленную диспансеризацию через терапевта или отделение профилактики.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВЫЕЗДНАЯ ДИСПАНСЕРИЗАЦИЯ -->
+        <div class="section">
+            <h2 class="section-title"><img style="position: relative; top: 3px;" src="icons\icons8-ambulance-48.png" width="30px"/> Выездная диспансеризация</h2>
+            <div class="info-block">
+                <p>Городская поликлиника проводит выездные осмотры на предприятиях и в организациях Элисты.</p>
+                <div class="two-columns">
+                    <div>
+                        <p><strong>Как организовать выезд на предприятие?</strong><br>
+                        Необходимо направить заявку на имя главного врача. Организацию включат в график выездов.</p>
+                    </div>
+                    <div>
+                        <p><strong>Ближайший выезд:</strong> следите за объявлениями на сайте и в соцсетях.</p>
+                    </div>
+                </div>
+                <div class="badge" style="margin-top: 16px;">При себе необходимо иметь паспорт, полис ОМС и СНИЛС</div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container footer-grid">
+            <div><h4>БУ РК «Городская поликлиника»</h4><p>Лицензия № ЛО-08-01-000123</p><p>Главный врач: Бурулова О.Е.</p></div>
+            <div><h4>Контакты</h4><p>358000, г. Элиста, ул. Ленина, 231<br>тел. регистратуры: 8 (84722) 4-00-30<br>e-mail: mypolik@mail.ru</p></div>
+            <div><h4>Неотложная помощь</h4><p>4-21-11 | 112<br>Горячая линия страхования: 8-800-200-92-26</p></div>
+            <div><h4>Мы в соцсетях</h4><p><img style="position: relative; top: 4px;" src="icons\icons8-vk-100.png" width="20px"> vk.com/gorpol08<br></p></div>
+        </div>
+        <div class="container" style="text-align: center; font-size: 0.75rem; margin-top: 30px;">© 2026 Городская поликлиника Элиста. Все права защищены.</div>
+    </footer>
+
+    <script>
+        // Плавное переключение видимости блоков этапов диспансеризации (через класс collapsed)
+        function toggleStage(stageId) {
+            const element = document.getElementById(stageId);
+            if (element.classList.contains('collapsed')) {
+                element.classList.remove('collapsed');
+            } else {
+                element.classList.add('collapsed');
+            }
+        }
+        function toggleBtn(elID) {
+            const element = document.getElementById(elID)
+            if (element.textContent == "Подробнее"){
+                element.textContent = "Скрыть"
+            } else {
+                element.textContent = "Подробнее"
+            }
+        }
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('.nav-links a, .hero-buttons a, .btn-primary').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#') && hash !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(hash);
+                    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
